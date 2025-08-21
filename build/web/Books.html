@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Books - Pahana Edu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Pahana Bookshop Management System - Books" />
+  <meta name="keywords" content="bookshop, management, books, user, dashboard, reading" />
+  <meta name="author" content="Pahana Edu" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#6366f1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Pahana Books" />
+  <meta name="msapplication-TileColor" content="#6366f1" />
+  <meta name="msapplication-config" content="none" />
+  <link href="https://cdn.jsdelivr.net/npm/lucide@0.264.0/dist/umd/lucide.min.js" rel="stylesheet" />
+  <style>
+    body {
+      background: linear-gradient(120deg, #eef2ff 0%, #f4f6fb 100%);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #232946;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    
+    /* Sidebar Navigation */
+    .navigation {
+      background: linear-gradient(120deg, #6366f1 0%, #4f46e5 100%);
+      color: #fff;
+      width: 220px;
+      height: 100vh;
+      padding: 2rem 1rem;
+      box-shadow: 2px 0 12px rgba(99,102,241,0.10);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 10;
+      overflow-y: auto;
+    }
+    
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 2rem;
+      letter-spacing: 1px;
+    }
+    
+    .navigation nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+    }
+    
+    .navigation nav ul li {
+      margin-bottom: 1rem;
+      width: 100%;
+    }
+    
+    .navigation nav ul li:last-child {
+      margin-bottom: 0;
+    }
+    
+    .navigation nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.08rem;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      display: block;
+      transition: background 0.2s, color 0.2s;
+    }
+    
+    .navigation nav ul li.active a,
+    .navigation nav ul li a:hover {
+      background: #eebbc3;
+      color: #232946;
+    }
+    
+    /* Main layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      margin-left: 240px;
+    }
+    
+    .header-box {
+      background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+      color: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 4px 24px rgba(99,102,241,0.08);
+      padding: 2rem 2.5rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+    
+    .header-box h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+    }
+    
+    .header-box p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin: 0;
+    }
+    
+    /* Search and Filter */
+    .search-filter {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 4px 24px rgba(99,102,241,0.08);
+      margin-bottom: 2rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .search-input {
+      flex: 1;
+      min-width: 300px;
+      padding: 0.75rem 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    
+    .search-input:focus {
+      border-color: #6366f1;
+    }
+    
+    .filter-btn {
+      background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .filter-btn:hover {
+      box-shadow: 0 4px 16px rgba(99,102,241,0.12);
+      transform: translateY(-1px);
+    }
+    
+    /* Books Grid */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    
+    .book-card {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 4px 24px rgba(99,102,241,0.08);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .book-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(99,102,241,0.12);
+    }
+    
+    .book-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 3rem;
+    }
+    
+    .book-info {
+      padding: 1.5rem;
+    }
+    
+    .book-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #4f46e5;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.3px;
+    }
+    
+    .book-author {
+      color: #6b7280;
+      margin-bottom: 1rem;
+    }
+    
+    .book-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #6366f1;
+      margin-bottom: 1rem;
+    }
+    
+    .book-actions {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .btn-primary:hover {
+      box-shadow: 0 4px 16px rgba(99,102,241,0.12);
+      transform: translateY(-1px);
+    }
+    
+    .btn-secondary {
+      background: #f8fafc;
+      color: #4f46e5;
+      border: 1px solid #e2e8f0;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .btn-secondary:hover {
+      background: #eef2ff;
+      border-color: #6366f1;
+    }
+    
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+    
+    .page-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      color: #6b7280;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .page-btn.active {
+      background: #6366f1;
+      color: #fff;
+      border-color: #6366f1;
+    }
+    
+    .page-btn:hover {
+      background: #f8fafc;
+    }
+    
+    /* Responsive Design */
+    @media (min-width: 1400px) {
+      .container {
+        max-width: 1400px;
+        padding: 40px 32px;
+      }
+      .books-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2.5rem;
+      }
+      .header-box {
+        padding: 3rem 3rem;
+      }
+      .header-box h1 {
+        font-size: 2.5rem;
+      }
+      .logo {
+        font-size: 1.8rem;
+      }
+      .navigation nav ul li a {
+        padding: 0.8rem 1.2rem;
+        font-size: 1.1rem;
+      }
+      .search-filter {
+        padding: 2.5rem;
+      }
+      .book-info {
+        padding: 2rem;
+      }
+      .book-title {
+        font-size: 1.35rem;
+        letter-spacing: 0.4px;
+      }
+      .book-price {
+        font-size: 1.6rem;
+      }
+    }
+    
+    @media (min-width: 1200px) and (max-width: 1399px) {
+      .container {
+        max-width: 1200px;
+        padding: 36px 28px;
+      }
+      .books-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.2rem;
+      }
+      .header-box {
+        padding: 2.5rem 2.8rem;
+      }
+      .header-box h1 {
+        font-size: 2.3rem;
+      }
+      .logo {
+        font-size: 1.75rem;
+      }
+      .navigation nav ul li a {
+        padding: 0.75rem 1.1rem;
+        font-size: 1.05rem;
+      }
+      .search-filter {
+        padding: 2.2rem;
+      }
+      .book-info {
+        padding: 1.8rem;
+      }
+      .book-title {
+        font-size: 1.3rem;
+        letter-spacing: 0.35px;
+      }
+      .book-price {
+        font-size: 1.5rem;
+      }
+    }
+    
+    @media (min-width: 1024px) and (max-width: 1199px) {
+      .container {
+        max-width: 1000px;
+        padding: 32px 24px;
+      }
+      .books-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+      }
+      .header-box {
+        padding: 2.2rem 2.5rem;
+      }
+      .header-box h1 {
+        font-size: 2.1rem;
+      }
+      .logo {
+        font-size: 1.7rem;
+      }
+      .navigation nav ul li a {
+        padding: 0.7rem 1rem;
+        font-size: 1rem;
+      }
+      .search-filter {
+        padding: 2rem;
+      }
+      .book-info {
+        padding: 1.6rem;
+      }
+      .book-title {
+        font-size: 1.25rem;
+        letter-spacing: 0.3px;
+      }
+      .book-price {
+        font-size: 1.4rem;
+      }
+    }
+    
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .container {
+        padding: 28px 20px;
+        margin-left: 240px;
+      }
+      .navigation {
+        width: 220px;
+        height: 100vh;
+      }
+      .books-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+      .header-box {
+        padding: 2rem 2.2rem;
+      }
+      .header-box h1 {
+        font-size: 1.9rem;
+      }
+      .logo {
+        font-size: 1.6rem;
+      }
+      .navigation nav ul li a {
+        padding: 0.65rem 0.9rem;
+        font-size: 0.95rem;
+      }
+      .search-filter {
+        padding: 1.8rem;
+      }
+      .book-info {
+        padding: 1.4rem;
+      }
+      .book-title {
+        font-size: 1.2rem;
+        letter-spacing: 0.25px;
+      }
+      .book-price {
+        font-size: 1.3rem;
+      }
+    }
+    
+    @media (max-width: 767px) {
+      .container {
+        padding: 24px 16px;
+        margin-left: 0;
+      }
+      .navigation {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        width: 280px;
+      }
+      .navigation.open {
+        transform: translateX(0);
+      }
+      .books-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .header-box {
+        padding: 1.8rem 2rem;
+      }
+      .header-box h1 {
+        font-size: 1.7rem;
+      }
+      .logo {
+        font-size: 1.5rem;
+      }
+      .navigation nav ul li a {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+      }
+      .search-filter {
+        padding: 1.5rem;
+        flex-direction: column;
+      }
+      .search-input {
+        min-width: auto;
+        width: 100%;
+      }
+      .book-info {
+        padding: 1.2rem;
+      }
+      .book-title {
+        font-size: 1.1rem;
+        letter-spacing: 0.2px;
+      }
+      .book-price {
+        font-size: 1.2rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .container {
+        padding: 20px 12px;
+      }
+      .header-box {
+        padding: 1.5rem 1.8rem;
+      }
+      .header-box h1 {
+        font-size: 1.5rem;
+      }
+      .search-filter {
+        padding: 1.2rem;
+      }
+      .book-info {
+        padding: 1rem;
+      }
+      .book-title {
+        font-size: 1rem;
+        letter-spacing: 0.1px;
+      }
+      .book-price {
+        font-size: 1.1rem;
+      }
+    }
+    
+    @media (max-width: 360px) {
+      .container {
+        padding: 16px 10px;
+      }
+      .header-box {
+        padding: 1.2rem 1.5rem;
+      }
+      .header-box h1 {
+        font-size: 1.3rem;
+      }
+      .search-filter {
+        padding: 1rem;
+      }
+      .book-info {
+        padding: 0.8rem;
+      }
+      .book-title {
+        font-size: 0.9rem;
+        letter-spacing: 0.1px;
+      }
+      .book-price {
+        font-size: 1rem;
+      }
+    }
+    
+    @media (max-width: 767px) and (orientation: landscape) {
+      .container {
+        padding: 16px 12px;
+      }
+      .header-box {
+        padding: 1.2rem 1.5rem;
+      }
+      .header-box h1 {
+        font-size: 1.4rem;
+      }
+      .books-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <div class="navigation">
+    <div class="logo">Pahana Edu</div>
+    <nav>
+      <ul>
+        <li><a href="UserDashboard.html">Dashboard</a></li>
+        <li class="active"><a href="Books.html">Books</a></li>
+        <li><a href="UserBills.html">My Bills</a></li>
+        <li><a href="Help.html">Help</a></li>
+        <li><a href="Logout.html">Logout</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="header-box">
+      <h1>Available Books</h1>
+      <p>Browse and discover your next favorite book</p>
+    </div>
+
+    <div class="search-filter">
+      <input type="text" class="search-input" placeholder="Search books...">
+      <button class="filter-btn">
+        <i data-lucide="filter"></i>
+        Filter
+      </button>
+    </div>
+
+    <div class="books-grid">
+      <div class="book-card">
+        <div class="book-image">
+          <i data-lucide="book-open"></i>
+        </div>
+        <div class="book-info">
+          <div class="book-title">Advanced Java Programming</div>
+          <div class="book-author">By John Smith</div>
+          <div class="book-price">$45.99</div>
+          <div class="book-actions">
+            <a href="#" class="btn-primary">Add to Cart</a>
+            <a href="#" class="btn-secondary">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div class="book-image">
+          <i data-lucide="book-open"></i>
+        </div>
+        <div class="book-info">
+          <div class="book-title">Web Development Fundamentals</div>
+          <div class="book-author">By Sarah Johnson</div>
+          <div class="book-price">$39.99</div>
+          <div class="book-actions">
+            <a href="#" class="btn-primary">Add to Cart</a>
+            <a href="#" class="btn-secondary">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div class="book-image">
+          <i data-lucide="book-open"></i>
+        </div>
+        <div class="book-info">
+          <div class="book-title">Database Management Systems</div>
+          <div class="book-author">By Michael Brown</div>
+          <div class="book-price">$52.99</div>
+          <div class="book-actions">
+            <a href="#" class="btn-primary">Add to Cart</a>
+            <a href="#" class="btn-secondary">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div class="book-image">
+          <i data-lucide="book-open"></i>
+        </div>
+        <div class="book-info">
+          <div class="book-title">Software Engineering Principles</div>
+          <div class="book-author">By Emily Davis</div>
+          <div class="book-price">$48.99</div>
+          <div class="book-actions">
+            <a href="#" class="btn-primary">Add to Cart</a>
+            <a href="#" class="btn-secondary">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div class="book-image">
+          <i data-lucide="book-open"></i>
+        </div>
+        <div class="book-info">
+          <div class="book-title">Data Structures and Algorithms</div>
+          <div class="book-author">By Robert Wilson</div>
+          <div class="book-price">$44.99</div>
+          <div class="book-actions">
+            <a href="#" class="btn-primary">Add to Cart</a>
+            <a href="#" class="btn-secondary">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div class="book-image">
+          <i data-lucide="book-open"></i>
+        </div>
+        <div class="book-info">
+          <div class="book-title">Network Security Essentials</div>
+          <div class="book-author">By Lisa Anderson</div>
+          <div class="book-price">$56.99</div>
+          <div class="book-actions">
+            <a href="#" class="btn-primary">Add to Cart</a>
+            <a href="#" class="btn-secondary">View Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pagination">
+      <button class="page-btn">Previous</button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <button class="page-btn">Next</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+    
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        window.location.href = 'Login.html';
+      }
+    }
+
+    // Add active class to current nav item
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentPage = window.location.pathname.split('/').pop();
+      const navLinks = document.querySelectorAll('.navigation nav ul li a');
+      
+      navLinks.forEach(link => {
+        link.parentElement.classList.remove('active');
+        if (link.getAttribute('href') === currentPage) {
+          link.parentElement.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html> 

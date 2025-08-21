@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Management</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Pahana Bookshop Management System - Book Management" />
+  <meta name="keywords" content="bookshop, management, books, inventory, admin, dashboard, book management" />
+  <meta name="author" content="Pahana Edu" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#6366f1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Pahana Admin" />
+  <meta name="msapplication-TileColor" content="#6366f1" />
+  <meta name="msapplication-config" content="none" />
+  <style>
+    body {
+      background: linear-gradient(120deg, #eef2ff 0%, #f4f6fb 100%);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #232946;
+      margin: 0;
+      padding: 32px 0;
+    }
+    /* Sidebar Navigation */
+    .navigation {
+      background: linear-gradient(120deg, #6366f1 0%, #4f46e5 100%);
+      color: #fff;
+      width: 220px;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      box-shadow: 2px 0 12px rgba(99,102,241,0.10);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 10;
+    }
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 2rem;
+      letter-spacing: 1px;
+    }
+    .navigation nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+    }
+    .navigation nav ul li {
+      margin-bottom: 1rem;
+      width: 100%;
+    }
+    .navigation nav ul li:last-child {
+      margin-bottom: 0;
+    }
+    .navigation nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.08rem;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      display: block;
+      transition: background 0.2s, color 0.2s;
+    }
+    .navigation nav ul li.active a,
+    .navigation nav ul li a:hover {
+      background: #eebbc3;
+      color: #232946;
+    }
+    /* Main layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      margin-left: 240px;
+    }
+    .header-box {
+      background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+      color: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 4px 24px rgba(99,102,241,0.08);
+      padding: 2rem 2.5rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+    .header-box h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+    }
+    .header-box p {
+      font-size: 1.15rem;
+      margin: 0;
+      color: #e0e7ff;
+    }
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #6366f1;
+      margin-bottom: 1.2rem;
+      margin-top: 2rem;
+      letter-spacing: 0.5px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 2px 12px rgba(99,102,241,0.07);
+      padding: 1.5rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: box-shadow 0.2s;
+      position: relative;
+      margin-bottom: 2rem;
+    }
+    .card:hover {
+      box-shadow: 0 8px 32px rgba(99,102,241,0.12);
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      color: #4f46e5;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.75rem;
+      color: #4f46e5;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #6366f1;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 4px 16px rgba(99,102,241,0.12);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #6366f1;
+      color: #6366f1;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover {
+      background: #6366f1;
+      color: white;
+    }
+    .btn-danger {
+      background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+    .btn-danger:hover {
+      box-shadow: 0 4px 16px rgba(239,68,68,0.12);
+    }
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+    .book-item {
+      background: #f8fafc;
+      border-radius: 0.5rem;
+      padding: 1rem;
+      border-left: 4px solid #6366f1;
+    }
+    .book-title {
+      font-weight: 700;
+      color: #4f46e5;
+      margin-bottom: 0.25rem;
+    }
+    .book-details {
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+    .book-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .search-box {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 2px 12px rgba(99,102,241,0.07);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .search-input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: #6366f1;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 2px 12px rgba(99,102,241,0.07);
+      padding: 1.5rem;
+      text-align: center;
+      transition: box-shadow 0.2s;
+    }
+    .stat-card:hover {
+      box-shadow: 0 8px 32px rgba(99,102,241,0.12);
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #4f46e5;
+      margin-bottom: 0.5rem;
+    }
+    .stat-label {
+        font-size: 1rem;
+      color: #6b7280;
+      font-weight: 600;
+    }
+  /* Desktop Styles (1200px and above) */
+  @media (min-width: 1200px) {
+    .container {
+      max-width: 1400px;
+      margin-left: 260px;
+    }
+    .navigation {
+      width: 240px;
+    }
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .stats-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .search-box {
+      margin-bottom: 2.5rem;
+    }
+  }
+
+  /* Tablet Styles (768px - 1199px) */
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .container {
+      margin-left: 240px;
+      padding: 0 16px;
+    }
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Mobile Styles (up to 767px) */
+  @media (max-width: 767px) {
+    body {
+      padding: 16px 0;
+    }
+    .container { 
+      padding: 0 12px; 
+      margin-left: 0; 
+    }
+    .grid { 
+      grid-template-columns: 1fr; 
+      gap: 1rem; 
+    }
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .header-box { 
+      padding: 1.5rem 1rem; 
+      margin-bottom: 2rem;
+    }
+    .header-box h1 {
+      font-size: 1.8rem;
+    }
+    .header-box p {
+      font-size: 1rem;
+    }
+    .search-box {
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .search-input {
+      font-size: 0.9rem;
+    }
+    .navigation { 
+      position: static; 
+      width: 100%; 
+      min-height: auto; 
+      flex-direction: row; 
+      align-items: center; 
+      padding: 1rem; 
+      margin-bottom: 1rem;
+    }
+    .logo { 
+      margin-bottom: 0; 
+      margin-right: 1rem; 
+      font-size: 1.4rem;
+    }
+    .navigation nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .navigation nav ul li {
+      margin-bottom: 0;
+    }
+    .navigation nav ul li a {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.9rem;
+    }
+    .section-title {
+      font-size: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    .card {
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h3 {
+      font-size: 1rem;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.2px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.6rem;
+      font-size: 0.9rem;
+    }
+    .btn-primary,
+    .btn-outline {
+      padding: 0.6rem 1.2rem;
+      font-size: 0.9rem;
+    }
+    .book-item {
+      padding: 0.75rem;
+    }
+    .book-title {
+      font-size: 1rem;
+    }
+    .book-details {
+      font-size: 0.8rem;
+    }
+    .book-actions {
+      gap: 0.25rem;
+    }
+    .btn-danger {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.8rem;
+    }
+    .stat-card {
+      padding: 1rem;
+    }
+    .stat-number {
+      font-size: 1.5rem;
+    }
+  }
+
+  /* Small Mobile Styles (up to 480px) */
+  @media (max-width: 480px) {
+    .container {
+      padding: 0 8px;
+    }
+    .header-box {
+      padding: 1rem;
+    }
+    .header-box h1 {
+      font-size: 1.5rem;
+    }
+    .navigation {
+      padding: 0.75rem;
+    }
+    .logo {
+      font-size: 1.2rem;
+    }
+    .navigation nav ul li a {
+      padding: 0.4rem 0.6rem;
+      font-size: 0.8rem;
+    }
+    .card {
+      padding: 0.75rem;
+    }
+    .form-group {
+      margin-bottom: 0.75rem;
+    }
+    .form-group label {
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.1px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.5rem;
+      font-size: 0.85rem;
+    }
+    .btn-primary,
+    .btn-outline {
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+    }
+    .book-item {
+      padding: 0.5rem;
+    }
+    .book-title {
+      font-size: 0.9rem;
+    }
+    .book-details {
+      font-size: 0.75rem;
+    }
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+    .stat-card {
+      padding: 0.75rem;
+    }
+    .stat-number {
+      font-size: 1.25rem;
+    }
+  }
+
+  /* Landscape Mobile Styles */
+  @media (max-width: 767px) and (orientation: landscape) {
+    .navigation {
+      flex-direction: row;
+      padding: 0.5rem 1rem;
+    }
+    .logo {
+      margin-right: 1rem;
+    }
+    .navigation nav ul {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+  }
+  </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="navigation">
+      <h2 class="logo">📚 Pahana Edu</h2>
+      <nav>
+        <ul>
+          <li><a href="AdminDashboard.html">Dashboard</a></li>
+          <li><a href="CustomerManagement.html">Customers</a></li>
+          <li class="active"><a href="BookManagement.html">Books</a></li>
+          <li><a href="BillingSystem.html">Billing</a></li>
+          <li><a href="Report.html">Reports</a></li>
+          <li><a href="AdminHelp.html">Help</a></li>
+                      <li><a href="AdminLogout.html">Logout</a></li>
+        </ul>
+      </nav>
+    </aside>
+  <div class="container">
+    <div class="header-box">
+      <h1>Book Management</h1>
+      <p>Manage your book inventory and catalog</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">320</div>
+        <div class="stat-label">Total Books</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">15</div>
+        <div class="stat-label">Low Stock Items</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">Rs. 2.5L</div>
+        <div class="stat-label">Total Value</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">25</div>
+        <div class="stat-label">Categories</div>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <input type="text" class="search-input" placeholder="Search books by title, author, ISBN, or category...">
+    </div>
+
+    <div class="card">
+      <h3>📚 Add New Book</h3>
+      <form>
+        <div class="grid">
+          <div class="form-group">
+            <label for="isbn">ISBN</label>
+            <input type="text" id="isbn" placeholder="978-0-123456-47-2" required>
+          </div>
+          <div class="form-group">
+            <label for="title">Book Title</label>
+            <input type="text" id="title" placeholder="Introduction to Algorithms" required>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="form-group">
+            <label for="author">Author</label>
+            <input type="text" id="author" placeholder="Thomas H. Cormen" required>
+          </div>
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="">Select category...</option>
+              <option value="computer-science">Computer Science</option>
+              <option value="mathematics">Mathematics</option>
+              <option value="literature">Literature</option>
+              <option value="business">Business</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="form-group">
+            <label for="price">Price (Rs.)</label>
+            <input type="number" id="price" placeholder="1500" min="0" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label for="stock">Stock Quantity</label>
+            <input type="number" id="stock" placeholder="10" min="0" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" rows="3" placeholder="Brief description of the book..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Add Book</button>
+      </form>
+    </div>
+
+    <div class="section-title">Book Inventory</div>
+    <div class="grid">
+      <div class="book-item">
+        <div class="book-title">Introduction to Algorithms</div>
+        <div class="book-details">
+          <div>Author: Thomas H. Cormen</div>
+          <div>ISBN: 978-0-262-03384-8</div>
+          <div>Category: Computer Science</div>
+          <div>Price: Rs. 1,500 | Stock: 15</div>
+        </div>
+        <div class="book-actions">
+          <button class="btn-outline">Edit</button>
+          <button class="btn-danger">Delete</button>
+        </div>
+      </div>
+      <div class="book-item">
+        <div class="book-title">The Art of Computer Programming</div>
+        <div class="book-details">
+          <div>Author: Donald E. Knuth</div>
+          <div>ISBN: 978-0-201-89683-1</div>
+          <div>Category: Computer Science</div>
+          <div>Price: Rs. 3,000 | Stock: 10</div>
+        </div>
+        <div class="book-actions">
+          <button class="btn-outline">Edit</button>
+          <button class="btn-danger">Delete</button>
+        </div>
+      </div>
+      <div class="book-item">
+        <div class="book-title">Clean Code</div>
+        <div class="book-details">
+          <div>Author: Robert C. Martin</div>
+          <div>ISBN: 978-0-13-235088-4</div>
+          <div>Category: Computer Science</div>
+          <div>Price: Rs. 800 | Stock: 8</div>
+        </div>
+        <div class="book-actions">
+          <button class="btn-outline">Edit</button>
+          <button class="btn-danger">Delete</button>
+        </div>
+      </div>
+      <div class="book-item">
+        <div class="book-title">The Great Gatsby</div>
+        <div class="book-details">
+          <div>Author: F. Scott Fitzgerald</div>
+          <div>ISBN: 978-0-7432-7356-5</div>
+          <div>Category: Literature</div>
+          <div>Price: Rs. 499 | Stock: 2</div>
+        </div>
+        <div class="book-actions">
+          <button class="btn-outline">Edit</button>
+          <button class="btn-danger">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

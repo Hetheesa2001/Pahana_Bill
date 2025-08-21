@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Bills - Pahana Edu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Pahana Bookshop Management System - My Bills" />
+  <meta name="keywords" content="bookshop, management, bills, user, dashboard, payments" />
+  <meta name="author" content="Pahana Edu" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#6366f1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Pahana Bills" />
+  <meta name="msapplication-TileColor" content="#6366f1" />
+  <meta name="msapplication-config" content="none" />
+  <link href="https://cdn.jsdelivr.net/npm/lucide@0.264.0/dist/umd/lucide.min.js" rel="stylesheet" />
+  <style>
+    body {
+      background: linear-gradient(120deg, #eef2ff 0%, #f4f6fb 100%);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #232946;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    
+    /* Sidebar Navigation */
+    .navigation {
+      background: linear-gradient(120deg, #6366f1 0%, #4f46e5 100%);
+      color: #fff;
+      width: 220px;
+      height: 100vh;
+      padding: 2rem 1rem;
+      box-shadow: 2px 0 12px rgba(99,102,241,0.10);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 10;
+      overflow-y: auto;
+    }
+    
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 2rem;
+      letter-spacing: 1px;
+    }
+    
+    .navigation nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+    }
+    
+    .navigation nav ul li {
+      margin-bottom: 1rem;
+      width: 100%;
+    }
+    
+    .navigation nav ul li:last-child {
+      margin-bottom: 0;
+    }
+    
+    .navigation nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.08rem;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      display: block;
+      transition: background 0.2s, color 0.2s;
+    }
+    
+    .navigation nav ul li.active a,
+    .navigation nav ul li a:hover {
+      background: #eebbc3;
+      color: #232946;
+    }
+    
+    /* Main layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      margin-left: 240px;
+    }
+    
+    .header-box {
+      background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+      color: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 4px 24px rgba(99,102,241,0.08);
+      padding: 2rem 2.5rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+    
+    .header-box h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+    }
+    
+    .header-box p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin: 0;
+    }
+    
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    
+    .stat-card {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 4px 24px rgba(99,102,241,0.08);
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(99,102,241,0.12);
+    }
+    
+    .stat-card h3 {
+      color: #6366f1;
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #4f46e5;
+      letter-spacing: 0.5px;
+    }
+    
+    /* Bills Table */
+    .bills-table {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 4px 24px rgba(99,102,241,0.08);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    
+    .table-header {
+      background: #f8fafc;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    
+    .table-header h3 {
+      margin: 0;
+      color: #4f46e5;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    th, td {
+      padding: 1rem 1.5rem;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    
+    th {
+      background: #f8fafc;
+      font-weight: 600;
+      color: #4f46e5;
+      letter-spacing: 0.2px;
+    }
+    
+    tr:hover {
+      background: #f8fafc;
+    }
+    
+    .status {
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    
+    .status.paid {
+      background: #dcfce7;
+      color: #166534;
+    }
+    
+    .status.pending {
+      background: #fef3c7;
+      color: #d97706;
+    }
+    
+    .status.overdue {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 0.875rem;
+    }
+    
+    .btn-primary:hover {
+      box-shadow: 0 4px 16px rgba(99,102,241,0.12);
+      transform: translateY(-1px);
+    }
+    
+    .btn-secondary {
+      background: #f8fafc;
+      color: #4f46e5;
+      border: 1px solid #e2e8f0;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 0.875rem;
+    }
+    
+    .btn-secondary:hover {
+      background: #eef2ff;
+      border-color: #6366f1;
+    }
+    
+    .amount {
+      font-weight: 700;
+      color: #4f46e5;
+    }
+    
+    /* Responsive Design */
+    @media (min-width: 1400px) {
+      .container {
+        max-width: 1400px;
+        padding: 40px 32px;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+      }
+      .header-box {
+        padding: 3rem 3rem;
+      }
+      .header-box h1 {
+        font-size: 2.5rem;
+      }
+      .logo {
+        font-size: 1.8rem;
+      }
+      .navigation nav ul li a {
+        padding: 0.8rem 1.2rem;
+        font-size: 1.1rem;
+      }
+      .stat-card {
+        padding: 2.5rem;
+      }
+      .stat-number {
+        font-size: 2.8rem;
+      }
+      .table-header {
+        padding: 2rem 2.5rem;
+      }
+      .table-header h3 {
+        font-size: 1.6rem;
+        letter-spacing: 0.4px;
+      }
+      th, td {
+        padding: 1.2rem 2rem;
+      }
+    }
+    
+    @media (min-width: 1200px) and (max-width: 1399px) {
+      .container {
+        max-width: 1200px;
+        padding: 36px 28px;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.8rem;
+      }
+      .header-box {
+        padding: 2.5rem 2.8rem;
+      }
+      .header-box h1 {
+        font-size: 2.3rem;
+      }
+      .logo {
+        font-size: 1.75rem;
+      }
+      .navigation nav ul li a {
+        padding: 0.75rem 1.1rem;
+        font-size: 1.05rem;
+      }
+      .stat-card {
+        padding: 2.2rem;
+      }
+      .stat-number {
+        font-size: 2.6rem;
+      }
+      .table-header {
+        padding: 1.8rem 2.2rem;
+      }
+      .table-header h3 {
+        font-size: 1.5rem;
+        letter-spacing: 0.35px;
+      }
+      th, td {
+        padding: 1rem 1.8rem;
+      }
+    }
+    
+    @media (min-width: 1024px) and (max-width: 1199px) {
+      .container {
+        max-width: 1000px;
+        padding: 32px 24px;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+      .header-box {
+        padding: 2.2rem 2.5rem;
+      }
+      .header-box h1 {
+        font-size: 2.1rem;
+      }
+      .logo {
+        font-size: 1.7rem;
+      }
+      .navigation nav ul li a {
+        padding: 0.7rem 1rem;
+        font-size: 1rem;
+      }
+      .stat-card {
+        padding: 2rem;
+      }
+      .stat-number {
+        font-size: 2.4rem;
+      }
+      .table-header {
+        padding: 1.6rem 2rem;
+      }
+      .table-header h3 {
+        font-size: 1.4rem;
+        letter-spacing: 0.3px;
+      }
+      th, td {
+        padding: 0.9rem 1.6rem;
+      }
+    }
+    
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .container {
+        padding: 28px 20px;
+        margin-left: 240px;
+      }
+      .navigation {
+        width: 220px;
+        height: 100vh;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.2rem;
+      }
+      .header-box {
+        padding: 2rem 2.2rem;
+      }
+      .header-box h1 {
+        font-size: 1.9rem;
+      }
+      .logo {
+        font-size: 1.6rem;
+      }
+      .navigation nav ul li a {
+        padding: 0.65rem 0.9rem;
+        font-size: 0.95rem;
+      }
+      .stat-card {
+        padding: 1.8rem;
+      }
+      .stat-number {
+        font-size: 2.2rem;
+      }
+      .table-header {
+        padding: 1.4rem 1.8rem;
+      }
+      .table-header h3 {
+        font-size: 1.3rem;
+        letter-spacing: 0.25px;
+      }
+      th, td {
+        padding: 0.8rem 1.4rem;
+      }
+    }
+    
+    @media (max-width: 767px) {
+      .container {
+        padding: 24px 16px;
+        margin-left: 0;
+      }
+      .navigation {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        width: 280px;
+      }
+      .navigation.open {
+        transform: translateX(0);
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .header-box {
+        padding: 1.8rem 2rem;
+      }
+      .header-box h1 {
+        font-size: 1.7rem;
+      }
+      .logo {
+        font-size: 1.5rem;
+      }
+      .navigation nav ul li a {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+      }
+      .stat-card {
+        padding: 1.6rem;
+      }
+      .stat-number {
+        font-size: 2rem;
+      }
+      .table-header {
+        padding: 1.2rem 1.5rem;
+      }
+      .table-header h3 {
+        font-size: 1.2rem;
+        letter-spacing: 0.2px;
+      }
+      th, td {
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
+      }
+      .bills-table {
+        overflow-x: auto;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .container {
+        padding: 20px 12px;
+      }
+      .header-box {
+        padding: 1.5rem 1.8rem;
+      }
+      .header-box h1 {
+        font-size: 1.5rem;
+      }
+      .stat-card {
+        padding: 1.4rem;
+      }
+      .stat-number {
+        font-size: 1.8rem;
+      }
+      .table-header {
+        padding: 1rem 1.2rem;
+      }
+      .table-header h3 {
+        font-size: 1.1rem;
+        letter-spacing: 0.1px;
+      }
+      th, td {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.85rem;
+      }
+    }
+    
+    @media (max-width: 360px) {
+      .container {
+        padding: 16px 10px;
+      }
+      .header-box {
+        padding: 1.2rem 1.5rem;
+      }
+      .header-box h1 {
+        font-size: 1.3rem;
+      }
+      .stat-card {
+        padding: 1.2rem;
+      }
+      .stat-number {
+        font-size: 1.6rem;
+      }
+      .table-header {
+        padding: 0.8rem 1rem;
+      }
+      .table-header h3 {
+        font-size: 1rem;
+        letter-spacing: 0.1px;
+      }
+      th, td {
+        padding: 0.5rem 0.6rem;
+        font-size: 0.8rem;
+      }
+    }
+    
+    @media (max-width: 767px) and (orientation: landscape) {
+      .container {
+        padding: 16px 12px;
+      }
+      .header-box {
+        padding: 1.2rem 1.5rem;
+      }
+      .header-box h1 {
+        font-size: 1.4rem;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <div class="navigation">
+    <div class="logo">Pahana Edu</div>
+    <nav>
+      <ul>
+        <li><a href="UserDashboard.html">Dashboard</a></li>
+        <li><a href="Books.html">Books</a></li>
+        <li class="active"><a href="UserBills.html">My Bills</a></li>
+        <li><a href="Help.html">Help</a></li>
+        <li><a href="Logout.html">Logout</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="header-box">
+      <h1>My Bills</h1>
+      <p>View and manage your billing history</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>Total Bills</h3>
+        <div class="stat-number">12</div>
+      </div>
+      <div class="stat-card">
+        <h3>Paid</h3>
+        <div class="stat-number">8</div>
+      </div>
+      <div class="stat-card">
+        <h3>Pending</h3>
+        <div class="stat-number">3</div>
+      </div>
+      <div class="stat-card">
+        <h3>Overdue</h3>
+        <div class="stat-number">1</div>
+      </div>
+    </div>
+
+    <div class="bills-table">
+      <div class="table-header">
+        <h3>Recent Bills</h3>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Bill ID</th>
+            <th>Description</th>
+            <th>Date</th>
+            <th>Due Date</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#BILL-001</td>
+            <td>Advanced Java Programming Book</td>
+            <td>2024-01-15</td>
+            <td>2024-02-15</td>
+            <td class="amount">$45.99</td>
+            <td><span class="status paid">Paid</span></td>
+            <td>
+              <a href="#" class="btn-secondary">View</a>
+              <a href="#" class="btn-primary">Download</a>
+            </td>
+          </tr>
+          <tr>
+            <td>#BILL-002</td>
+            <td>Web Development Fundamentals</td>
+            <td>2024-01-20</td>
+            <td>2024-02-20</td>
+            <td class="amount">$39.99</td>
+            <td><span class="status pending">Pending</span></td>
+            <td>
+              <a href="#" class="btn-secondary">View</a>
+              <a href="#" class="btn-primary">Pay Now</a>
+            </td>
+          </tr>
+          <tr>
+            <td>#BILL-003</td>
+            <td>Database Management Systems</td>
+            <td>2024-01-10</td>
+            <td>2024-02-10</td>
+            <td class="amount">$52.99</td>
+            <td><span class="status overdue">Overdue</span></td>
+            <td>
+              <a href="#" class="btn-secondary">View</a>
+              <a href="#" class="btn-primary">Pay Now</a>
+            </td>
+          </tr>
+          <tr>
+            <td>#BILL-004</td>
+            <td>Software Engineering Principles</td>
+            <td>2024-01-25</td>
+            <td>2024-02-25</td>
+            <td class="amount">$48.99</td>
+            <td><span class="status paid">Paid</span></td>
+            <td>
+              <a href="#" class="btn-secondary">View</a>
+              <a href="#" class="btn-primary">Download</a>
+            </td>
+          </tr>
+          <tr>
+            <td>#BILL-005</td>
+            <td>Data Structures and Algorithms</td>
+            <td>2024-01-30</td>
+            <td>2024-02-28</td>
+            <td class="amount">$44.99</td>
+            <td><span class="status pending">Pending</span></td>
+            <td>
+              <a href="#" class="btn-secondary">View</a>
+              <a href="#" class="btn-primary">Pay Now</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+    
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        window.location.href = 'Login.html';
+      }
+    }
+
+    // Add active class to current nav item
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentPage = window.location.pathname.split('/').pop();
+      const navLinks = document.querySelectorAll('.navigation nav ul li a');
+      
+      navLinks.forEach(link => {
+        link.parentElement.classList.remove('active');
+        if (link.getAttribute('href') === currentPage) {
+          link.parentElement.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html> 

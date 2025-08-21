@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Account - Pahana Edu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/lucide@0.264.0/dist/umd/lucide.min.js" rel="stylesheet" />
+  <style>
+    body {
+      background: linear-gradient(120deg, #eef2ff 0%, #f4f6fb 100%);
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #232946;
+    }
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+      color: #fff;
+      width: 240px;
+      padding: 2rem 1rem;
+      box-shadow: 2px 0 8px rgba(99,102,241,0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .sidebar h2 {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .nav {
+      list-style: none;
+      padding: 0;
+      width: 100%;
+    }
+    .nav li {
+      margin-bottom: 0.5rem;
+    }
+    .nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav a.active,
+    .nav a:hover {
+      background: #eebbc3;
+      color: #232946;
+    }
+    .nav a .lucide {
+      width: 22px;
+      height: 22px;
+      color: #fff;
+      transition: color 0.2s;
+    }
+    .nav a.active .lucide,
+    .nav a:hover .lucide {
+      color: #232946;
+    }
+    .main-content {
+      flex: 1;
+      padding: 2.5rem 3rem;
+      background: transparent;
+    }
+    .header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #4f46e5;
+      margin-bottom: 2rem;
+      letter-spacing: 1px;
+    }
+    .account-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 1.2rem;
+      box-shadow: 0 4px 24px rgba(99,102,241,0.10);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: box-shadow 0.2s;
+      position: relative;
+    }
+    .card:hover {
+      box-shadow: 0 8px 32px rgba(99,102,241,0.15);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 600;
+      color: #4f46e5;
+      font-size: 1.2rem;
+    }
+    .form-group {
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #4f46e5;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #6366f1;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 4px 16px rgba(99,102,241,0.12);
+    }
+    .btn-secondary {
+      background: #f8fafc;
+      color: #4f46e5;
+      border: 1px solid #e2e8f0;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-secondary:hover {
+      background: #eef2ff;
+      border-color: #6366f1;
+    }
+    .profile-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .profile-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 2rem;
+    }
+    .profile-details h3 {
+      margin: 0 0 0.25rem 0;
+      color: #4f46e5;
+      font-size: 1.5rem;
+    }
+    .profile-details p {
+      margin: 0;
+      color: #6b7280;
+    }
+    .security-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .security-item:last-child {
+      border-bottom: none;
+    }
+    .security-info h4 {
+      margin: 0 0 0.25rem 0;
+      color: #4f46e5;
+    }
+    .security-info p {
+      margin: 0;
+      color: #6b7280;
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <h2>Pahana Edu</h2>
+      <ul class="nav">
+        <li><a href="AdminDashboard.html"><i class="lucide lucide-layout-dashboard"></i>Dashboard</a></li>
+        <li><a href="BookManagement.html"><i class="lucide lucide-book-open"></i>Books</a></li>
+        <li><a href="Account.html" class="active"><i class="lucide lucide-user"></i>Account</a></li>
+        <li><a href="Help.html"><i class="lucide lucide-help-circle"></i>Help</a></li>
+      </ul>
+    </div>
+
+    <div class="main-content">
+      <div class="header">
+        <h1>Account Settings</h1>
+      </div>
+
+      <div class="account-grid">
+        <div class="card">
+          <div class="card-header">
+            <i data-lucide="user"></i>
+            Profile Information
+          </div>
+          <div class="profile-info">
+            <div class="profile-avatar">
+              <i data-lucide="user"></i>
+            </div>
+            <div class="profile-details">
+              <h3>John Doe</h3>
+              <p>john.doe@example.com</p>
+            </div>
+          </div>
+          <form>
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" value="John" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" value="Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" value="john.doe@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" value="+1 (555) 123-4567">
+            </div>
+            <div class="form-group">
+              <label for="address">Address</label>
+              <textarea id="address" rows="3">123 Main Street, City, State 12345</textarea>
+            </div>
+            <button type="submit" class="btn-primary">Update Profile</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <i data-lucide="shield"></i>
+            Security Settings
+          </div>
+          <div class="security-item">
+            <div class="security-info">
+              <h4>Password</h4>
+              <p>Last changed 30 days ago</p>
+            </div>
+            <button class="btn-secondary">Change</button>
+          </div>
+          <div class="security-item">
+            <div class="security-info">
+              <h4>Two-Factor Authentication</h4>
+              <p>Currently disabled</p>
+            </div>
+            <button class="btn-primary">Enable</button>
+          </div>
+          <div class="security-item">
+            <div class="security-info">
+              <h4>Login Sessions</h4>
+              <p>2 active sessions</p>
+            </div>
+            <button class="btn-secondary">Manage</button>
+          </div>
+          <div class="security-item">
+            <div class="security-info">
+              <h4>Account Deletion</h4>
+              <p>Permanently delete your account</p>
+            </div>
+            <button class="btn-secondary" style="color: #dc2626; border-color: #dc2626;">Delete</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <i data-lucide="settings"></i>
+          Preferences
+        </div>
+        <form>
+          <div class="form-group">
+            <label for="language">Language</label>
+            <select id="language">
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="timezone">Timezone</label>
+            <select id="timezone">
+              <option value="UTC-8">Pacific Time (UTC-8)</option>
+              <option value="UTC-5">Eastern Time (UTC-5)</option>
+              <option value="UTC+0">UTC</option>
+              <option value="UTC+1">Central European Time (UTC+1)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="notifications">Email Notifications</label>
+            <select id="notifications">
+              <option value="all">All notifications</option>
+              <option value="important">Important only</option>
+              <option value="none">No notifications</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary">Save Preferences</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html> 

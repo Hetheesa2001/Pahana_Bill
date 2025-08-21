@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Billing - Pahana Bookshop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #4f46e5;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            color: #4f46e5;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5, #3730a3);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .customer-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 1px solid #bae6fd;
+        }
+
+        .book-search {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .book-search select {
+            flex: 1;
+        }
+
+        .book-search input {
+            width: 100px;
+        }
+
+        .book-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .book-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            background: #f9fafb;
+        }
+
+        .book-info {
+            flex: 1;
+        }
+
+        .book-title {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 5px;
+        }
+
+        .book-details {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        .book-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #d1d5db;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .quantity-btn:hover {
+            background: #f3f4f6;
+        }
+
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 4px;
+        }
+
+        .bill-summary {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 1px solid #fbbf24;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding: 8px 0;
+        }
+
+        .summary-item.total {
+            border-top: 2px solid #e5e7eb;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #4f46e5;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .payment-option {
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option:hover {
+            border-color: #4f46e5;
+        }
+
+        .payment-option.selected {
+            border-color: #4f46e5;
+            background: rgba(79, 70, 229, 0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #4f46e5;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6b7280;
+        }
+
+        .empty-state .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .book-search {
+                flex-direction: column;
+            }
+            
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Enhanced Billing System</h1>
+            <p>Create professional bills for your bookshop customers</p>
+        </div>
+
+        <div class="main-grid">
+            <div class="card customer-section">
+                <h3>👤 Customer Selection</h3>
+                <div class="form-group">
+                    <label for="customerSelect">Select Customer</label>
+                    <select id="customerSelect" class="form-control">
+                        <option value="">Choose a customer...</option>
+                        <option value="1">John Silva (ACC001) - john.silva@email.com</option>
+                        <option value="2">Jane Smith (ACC002) - jane.smith@email.com</option>
+                        <option value="3">Bob Johnson (ACC003) - bob.johnson@email.com</option>
+                        <option value="4">Alice Brown (ACC004) - alice.brown@email.com</option>
+                        <option value="5">David Wilson (ACC005) - david.wilson@email.com</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="discountInput">Discount Percentage</label>
+                    <input type="number" id="discountInput" class="form-control" min="0" max="25" value="0" step="0.01">
+                    <small style="color: #6b7280;">Maximum 25% discount allowed</small>
+                </div>
+            </div>
+
+            <div class="card bill-summary">
+                <h3>🧮 Bill Summary</h3>
+                <div id="customerInfo" class="summary-item">
+                    <span>Customer:</span>
+                    <span>None selected</span>
+                </div>
+                <div class="summary-item">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">Rs. 0.00</span>
+                </div>
+                <div class="summary-item">
+                    <span>Discount:</span>
+                    <span id="discount">Rs. 0.00</span>
+                </div>
+                <div class="summary-item">
+                    <span>Tax (15%):</span>
+                    <span id="tax">Rs. 0.00</span>
+                </div>
+                <div class="summary-item total">
+                    <span>Total:</span>
+                    <span id="total">Rs. 0.00</span>
+                </div>
+                
+                <div class="payment-methods">
+                    <div class="payment-option" data-method="cash">
+                        💰 Cash
+                    </div>
+                    <div class="payment-option" data-method="card">
+                        💳 Card
+                    </div>
+                    <div class="payment-option" data-method="bank">
+                        🏦 Bank Transfer
+                    </div>
+                    <div class="payment-option" data-method="digital">
+                        📱 Digital Wallet
+                    </div>
+                </div>
+                
+                <button id="generateBillBtn" class="btn btn-success" style="width: 100%; margin-top: 15px;" disabled>
+                    🧾 Generate Bill
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📖 Add Books to Bill</h3>
+            <div class="book-search">
+                <select id="bookSelect" class="form-control">
+                    <option value="">Select a book...</option>
+                    <option value="1" data-price="500" data-stock="12">React Basics - Rs.500 (Stock: 12)</option>
+                    <option value="2" data-price="450" data-stock="7">JavaScript Guide - Rs.450 (Stock: 7)</option>
+                    <option value="3" data-price="300" data-stock="5">CSS Mastery - Rs.300 (Stock: 5)</option>
+                    <option value="4" data-price="600" data-stock="15">Python Programming - Rs.600 (Stock: 15)</option>
+                    <option value="5" data-price="400" data-stock="8">Data Structures - Rs.400 (Stock: 8)</option>
+                </select>
+                <input type="number" id="quantityInput" class="form-control" min="1" value="1" max="99">
+                <button id="addBookBtn" class="btn btn-primary">
+                    ➕ Add
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🛒 Bill Items</h3>
+            <div id="billItems" class="book-list">
+                <div class="empty-state">
+                    <div class="icon">🛒</div>
+                    <p>No items added to bill yet</p>
+                    <p>Select books from above to start building your bill</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalBills">0</div>
+                <div class="stat-label">Bills Created Today</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalRevenue">Rs. 0</div>
+                <div class="stat-label">Revenue Today</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalItems">0</div>
+                <div class="stat-label">Items Sold Today</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="avgBillValue">Rs. 0</div>
+                <div class="stat-label">Average Bill Value</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class BillingSystem {
+            constructor() {
+                this.billItems = [];
+                this.selectedCustomer = null;
+                this.selectedPaymentMethod = null;
+                this.discountPercentage = 0;
+                this.initializeEventListeners();
+                this.loadTodayStats();
+            }
+
+            initializeEventListeners() {
+                document.getElementById('customerSelect').addEventListener('change', (e) => {
+                    this.selectedCustomer = e.target.value;
+                    this.updateCustomerInfo();
+                    this.updateBillSummary();
+                    this.updateGenerateButton();
+                });
+
+                document.getElementById('discountInput').addEventListener('input', (e) => {
+                    this.discountPercentage = parseFloat(e.target.value) || 0;
+                    this.updateBillSummary();
+                });
+
+                document.getElementById('addBookBtn').addEventListener('click', () => {
+                    this.addBookToBill();
+                });
+
+                document.querySelectorAll('.payment-option').forEach(option => {
+                    option.addEventListener('click', (e) => {
+                        this.selectPaymentMethod(e.currentTarget);
+                    });
+                });
+
+                document.getElementById('generateBillBtn').addEventListener('click', () => {
+                    this.generateBill();
+                });
+
+                document.getElementById('quantityInput').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.addBookToBill();
+                    }
+                });
+            }
+
+            addBookToBill() {
+                const bookSelect = document.getElementById('bookSelect');
+                const quantityInput = document.getElementById('quantityInput');
+                
+                if (!bookSelect.value) {
+                    alert('Please select a book first');
+                    return;
+                }
+
+                const selectedOption = bookSelect.options[bookSelect.selectedIndex];
+                const bookId = bookSelect.value;
+                const bookTitle = selectedOption.text.split(' - ')[0];
+                const price = parseFloat(selectedOption.dataset.price);
+                const stock = parseInt(selectedOption.dataset.stock);
+                const quantity = parseInt(quantityInput.value);
+
+                if (quantity > stock) {
+                    alert(`Only ${stock} copies available in stock`);
+                    return;
+                }
+
+                const existingItem = this.billItems.find(item => item.bookId === bookId);
+                if (existingItem) {
+                    existingItem.quantity += quantity;
+                    existingItem.totalPrice = existingItem.quantity * existingItem.unitPrice;
+                    this.updateBillItem(existingItem);
+                } else {
+                    const newItem = {
+                        bookId,
+                        bookTitle,
+                        unitPrice: price,
+                        quantity,
+                        totalPrice: price * quantity
+                    };
+                    this.billItems.push(newItem);
+                    this.addBillItemToDOM(newItem);
+                }
+
+                this.updateBillSummary();
+                this.updateGenerateButton();
+                
+                bookSelect.value = '';
+                quantityInput.value = 1;
+                
+                alert(`${bookTitle} added to bill`);
+            }
+
+            addBillItemToDOM(item) {
+                const billItemsContainer = document.getElementById('billItems');
+                
+                const emptyState = billItemsContainer.querySelector('.empty-state');
+                if (emptyState) {
+                    emptyState.remove();
+                }
+
+                const itemElement = document.createElement('div');
+                itemElement.className = 'book-item';
+                itemElement.dataset.bookId = item.bookId;
+                
+                itemElement.innerHTML = `
+                    <div class="book-info">
+                        <div class="book-title">${item.bookTitle}</div>
+                        <div class="book-details">
+                            Rs.${item.unitPrice.toFixed(2)} × ${item.quantity} = Rs.${item.totalPrice.toFixed(2)}
+                        </div>
+                    </div>
+                    <div class="book-actions">
+                        <div class="quantity-control">
+                            <button class="quantity-btn" onclick="billingSystem.updateQuantity(${item.bookId}, -1)">-</button>
+                            <input type="number" class="quantity-input" value="${item.quantity}" 
+                                   onchange="billingSystem.updateQuantity(${item.bookId}, this.value, true)">
+                            <button class="quantity-btn" onclick="billingSystem.updateQuantity(${item.bookId}, 1)">+</button>
+                        </div>
+                        <button class="btn btn-danger" onclick="billingSystem.removeBookItem(${item.bookId})">
+                            🗑️
+                        </button>
+                    </div>
+                `;
+                
+                billItemsContainer.appendChild(itemElement);
+            }
+
+            updateQuantity(bookId, change, isDirectInput = false) {
+                const item = this.billItems.find(item => item.bookId === bookId);
+                if (!item) return;
+
+                let newQuantity;
+                if (isDirectInput) {
+                    newQuantity = parseInt(change) || 1;
+                } else {
+                    newQuantity = item.quantity + parseInt(change);
+                }
+
+                if (newQuantity < 1) {
+                    newQuantity = 1;
+                }
+
+                item.quantity = newQuantity;
+                item.totalPrice = item.unitPrice * newQuantity;
+                
+                this.updateBillItem(item);
+                this.updateBillSummary();
+            }
+
+            updateBillItem(item) {
+                const itemElement = document.querySelector(`[data-book-id="${item.bookId}"]`);
+                if (itemElement) {
+                    const quantityInput = itemElement.querySelector('.quantity-input');
+                    const bookDetails = itemElement.querySelector('.book-details');
+                    
+                    quantityInput.value = item.quantity;
+                    bookDetails.textContent = `Rs.${item.unitPrice.toFixed(2)} × ${item.quantity} = Rs.${item.totalPrice.toFixed(2)}`;
+                }
+            }
+
+            removeBookItem(bookId) {
+                this.billItems = this.billItems.filter(item => item.bookId !== bookId);
+                
+                const itemElement = document.querySelector(`[data-book-id="${bookId}"]`);
+                if (itemElement) {
+                    itemElement.remove();
+                }
+
+                if (this.billItems.length === 0) {
+                    this.showEmptyState();
+                }
+
+                this.updateBillSummary();
+                this.updateGenerateButton();
+            }
+
+            showEmptyState() {
+                const billItemsContainer = document.getElementById('billItems');
+                billItemsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">🛒</div>
+                        <p>No items added to bill yet</p>
+                        <p>Select books from above to start building your bill</p>
+                    </div>
+                `;
+            }
+
+            updateCustomerInfo() {
+                const customerInfo = document.getElementById('customerInfo');
+                if (this.selectedCustomer) {
+                    const customerSelect = document.getElementById('customerSelect');
+                    const selectedOption = customerSelect.options[customerSelect.selectedIndex];
+                    customerInfo.innerHTML = `
+                        <span>Customer:</span>
+                        <span>${selectedOption.text}</span>
+                    `;
+                } else {
+                    customerInfo.innerHTML = `
+                        <span>Customer:</span>
+                        <span>None selected</span>
+                    `;
+                }
+            }
+
+            updateBillSummary() {
+                const subtotal = this.billItems.reduce((sum, item) => sum + item.totalPrice, 0);
+                const discountAmount = (subtotal * this.discountPercentage) / 100;
+                const taxableAmount = subtotal - discountAmount;
+                const taxAmount = (taxableAmount * 15) / 100;
+                const total = taxableAmount + taxAmount;
+
+                document.getElementById('subtotal').textContent = `Rs. ${subtotal.toFixed(2)}`;
+                document.getElementById('discount').textContent = `Rs. ${discountAmount.toFixed(2)}`;
+                document.getElementById('tax').textContent = `Rs. ${taxAmount.toFixed(2)}`;
+                document.getElementById('total').textContent = `Rs. ${total.toFixed(2)}`;
+            }
+
+            selectPaymentMethod(optionElement) {
+                document.querySelectorAll('.payment-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                optionElement.classList.add('selected');
+                this.selectedPaymentMethod = optionElement.dataset.method;
+                
+                this.updateGenerateButton();
+            }
+
+            updateGenerateButton() {
+                const generateBtn = document.getElementById('generateBillBtn');
+                const canGenerate = this.selectedCustomer && 
+                                  this.billItems.length > 0 && 
+                                  this.selectedPaymentMethod;
+                
+                generateBtn.disabled = !canGenerate;
+            }
+
+            generateBill() {
+                if (!this.selectedCustomer || this.billItems.length === 0 || !this.selectedPaymentMethod) {
+                    alert('Please complete all required fields');
+                    return;
+                }
+
+                const billNumber = 'BILL-' + Date.now().toString().slice(-6);
+                alert(`Bill ${billNumber} generated successfully!`);
+                
+                this.updateTodayStats();
+                this.resetForm();
+            }
+
+            resetForm() {
+                this.billItems = [];
+                this.selectedCustomer = null;
+                this.selectedPaymentMethod = null;
+                this.discountPercentage = 0;
+                
+                document.getElementById('customerSelect').value = '';
+                document.getElementById('discountInput').value = '0';
+                document.querySelectorAll('.payment-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                this.showEmptyState();
+                this.updateCustomerInfo();
+                this.updateBillSummary();
+                this.updateGenerateButton();
+            }
+
+            loadTodayStats() {
+                this.updateTodayStats();
+            }
+
+            updateTodayStats() {
+                const totalBills = Math.floor(Math.random() * 10) + 1;
+                const totalRevenue = totalBills * (Math.random() * 500 + 200);
+                const totalItems = totalBills * (Math.floor(Math.random() * 3) + 1);
+                const avgBillValue = totalRevenue / totalBills;
+
+                document.getElementById('totalBills').textContent = totalBills;
+                document.getElementById('totalRevenue').textContent = `Rs. ${totalRevenue.toFixed(0)}`;
+                document.getElementById('totalItems').textContent = totalItems;
+                document.getElementById('avgBillValue').textContent = `Rs. ${avgBillValue.toFixed(0)}`;
+            }
+        }
+
+        let billingSystem;
+        document.addEventListener('DOMContentLoaded', () => {
+            billingSystem = new BillingSystem();
+        });
+    </script>
+</body>
+</html>

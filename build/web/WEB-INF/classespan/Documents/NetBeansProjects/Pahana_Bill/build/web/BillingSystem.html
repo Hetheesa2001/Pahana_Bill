@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Billing System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      background: linear-gradient(120deg, #eef2ff 0%, #f4f6fb 100%);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #232946;
+      margin: 0;
+      padding: 32px 0;
+    }
+    /* Sidebar Navigation */
+    .navigation {
+      background: linear-gradient(120deg, #6366f1 0%, #4f46e5 100%);
+      color: #fff;
+      width: 220px;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      box-shadow: 2px 0 12px rgba(99,102,241,0.10);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 10;
+    }
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 2rem;
+      letter-spacing: 1px;
+    }
+    .navigation nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+    }
+    .navigation nav ul li {
+      margin-bottom: 1rem;
+      width: 100%;
+    }
+    .navigation nav ul li:last-child {
+      margin-bottom: 0;
+    }
+    .navigation nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.08rem;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      display: block;
+      transition: background 0.2s, color 0.2s;
+    }
+    .navigation nav ul li.active a,
+    .navigation nav ul li a:hover {
+      background: #eebbc3;
+      color: #232946;
+    }
+    /* Main layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      margin-left: 240px;
+    }
+    .header-box {
+      background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+      color: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 4px 24px rgba(99,102,241,0.08);
+      padding: 2rem 2.5rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+    .header-box h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+    }
+    .header-box p {
+      font-size: 1.15rem;
+      margin: 0;
+      color: #e0e7ff;
+    }
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #6366f1;
+      margin-bottom: 1.2rem;
+      margin-top: 2rem;
+      letter-spacing: 0.5px;
+    }
+    .card-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: 2fr 1fr;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 2px 12px rgba(99,102,241,0.07);
+      padding: 1.5rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: box-shadow 0.2s;
+      position: relative;
+    }
+    .card:hover {
+      box-shadow: 0 8px 32px rgba(99,102,241,0.12);
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      color: #4f46e5;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #4f46e5;
+      font-weight: 600;
+    }
+    .form-group select,
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+    .form-group select:focus,
+    .form-group input:focus {
+      outline: none;
+      border-color: #6366f1;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 4px 16px rgba(99,102,241,0.12);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #6366f1;
+      color: #6366f1;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover {
+      background: #6366f1;
+      color: white;
+    }
+    .flex {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .flex-grow {
+      flex-grow: 1;
+    }
+    .w-20 {
+      width: 5rem;
+    }
+    .text-center {
+      text-align: center;
+    }
+    .text-muted {
+      color: #6b7280;
+    }
+    .space-y-2 > * + * {
+      margin-top: 0.5rem;
+    }
+    .space-y-4 > * + * {
+      margin-top: 1rem;
+    }
+    .border-t {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1rem;
+    }
+    .font-bold {
+      font-weight: 700;
+    }
+    .text-accent {
+      color: #6366f1;
+    }
+    .bg-muted {
+      background: #f3f4f6;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #6b7280;
+    }
+    .empty-state .icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 900px) {
+      .container { padding: 0 8px; margin-left: 0; }
+      .card-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .header-box { padding: 1.2rem 0.5rem; }
+      .navigation { position: static; width: 100%; min-height: auto; flex-direction: row; align-items: center; padding: 1rem; }
+      .logo { margin-bottom: 0; margin-right: 2rem; }
+    }
+  </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="navigation">
+      <h2 class="logo">📚 Pahana Edu</h2>
+      <nav>
+        <ul>
+          <li><a href="AdminDashboard.html">Dashboard</a></li>
+          <li><a href="CustomerManagement.html">Customers</a></li>
+          <li><a href="BookManagement.html">Books</a></li>
+          <li class="active"><a href="BillingSystem.html">Billing</a></li>
+          <li><a href="Report.html">Reports</a></li>
+          <li><a href="AdminHelp.html">Help</a></li>
+                      <li><a href="AdminLogout.html">Logout</a></li>
+        </ul>
+      </nav>
+    </aside>
+  <div class="container">
+    <div class="header-box">
+      <h1>Billing System</h1>
+      <p>Create and manage customer bills</p>
+    </div>
+
+    <div class="card-grid">
+      <!-- Left: Bill creation area -->
+      <div class="card">
+        <h3>👤 Select Customer</h3>
+        <div class="form-group">
+          <select>
+            <option value="">Choose a customer...</option>
+            <option value="1">John Silva (ACC001)</option>
+            <option value="2">Jane Smith (ACC002)</option>
+            <option value="3">Bob Johnson (ACC003)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Right: Bill summary -->
+      <div class="card">
+        <h3>🧮 Bill Summary</h3>
+        <div class="bg-muted">
+          <p class="font-bold">John Silva</p>
+          <p class="text-muted">ACC001</p>
+        </div>
+        <div class="space-y-2">
+          <div class="flex justify-between">
+            <span>Subtotal:</span>
+            <span>Rs.0.00</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Tax (15%):</span>
+            <span>Rs.0.00</span>
+          </div>
+          <div class="border-t">
+            <div class="flex justify-between font-bold text-lg">
+              <span>Total:</span>
+              <span class="text-accent">Rs.0.00</span>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-4" style="padding-top: 1rem;">
+          <button class="btn-primary w-full" disabled>
+            🧾 Generate Bill
+          </button>
+          <button class="btn-outline w-full" disabled>
+            🖨️ Print Preview
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📖 Add Books</h3>
+      <div class="flex">
+        <select class="flex-grow">
+          <option value="">Select a book...</option>
+          <option value="b1">React Basics - Rs.500 (Stock: 12)</option>
+          <option value="b2">JavaScript Guide - Rs.450 (Stock: 7)</option>
+          <option value="b3">CSS Mastery - Rs.300 (Stock: 5)</option>
+        </select>
+        <input type="number" min="1" value="1" class="w-20" />
+        <button class="btn-primary">+</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🛒 Bill Items</h3>
+      <div class="empty-state">
+        <div class="icon">🛒</div>
+        <p>No items added to bill yet</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Today's Summary</h3>
+      <div class="space-y-3">
+        <div class="flex justify-between">
+          <span class="text-muted">Bills Created:</span>
+          <span class="font-bold">0</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-muted">Revenue:</span>
+          <span class="font-bold">Rs.0.00</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-muted">Items Sold:</span>
+          <span class="font-bold">0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

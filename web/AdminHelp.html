@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="description" content="Pahana Bookshop Management System - Admin Help & Support" />
+<meta name="keywords" content="bookshop, management, admin, help, support, user guide" />
+<meta name="author" content="Pahana Edu" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#6366f1" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Pahana Admin Help" />
+<meta name="msapplication-TileColor" content="#6366f1" />
+<meta name="msapplication-config" content="none" />
+<title>Admin Help & Support</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(120deg, #eef2ff 0%, #f4f6fb 100%);
+    color: #232946;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* Sidebar Navigation */
+  .navigation {
+    background: linear-gradient(120deg, #6366f1 0%, #4f46e5 100%);
+    color: #fff;
+    width: 220px;
+    height: 100vh;
+    padding: 2rem 1rem;
+    box-shadow: 2px 0 12px rgba(99,102,241,0.10);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 10;
+    overflow-y: auto;
+  }
+  .logo {
+    font-size: 1.7rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    letter-spacing: 1px;
+  }
+  .navigation nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+  }
+  .navigation nav ul li {
+    margin-bottom: 1rem;
+    width: 100%;
+  }
+  .navigation nav ul li:last-child {
+    margin-bottom: 0;
+  }
+  .navigation nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.08rem;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    display: block;
+    transition: background 0.2s, color 0.2s;
+  }
+  .navigation nav ul li.active a,
+  .navigation nav ul li a:hover {
+    background: #eebbc3;
+    color: #232946;
+  }
+  /* Main layout */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    margin-left: 240px;
+  }
+  .header-box {
+    background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+    color: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 4px 24px rgba(99,102,241,0.08);
+    padding: 2rem 2.5rem;
+    margin-bottom: 2.5rem;
+    text-align: center;
+  }
+  .header-box h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+  }
+  .header-box p {
+    font-size: 1.2rem;
+    margin: 0;
+    color: #e0e7ff;
+  }
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #4f46e5;
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+    letter-spacing: 0.5px;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  .card {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 4px 24px rgba(99,102,241,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(99,102,241,0.12);
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #4f46e5;
+  }
+  .card-description {
+    color: #6b7280;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+  .icon {
+    font-size: 1.5rem;
+  }
+  ol {
+    margin: 0;
+    padding-left: 0;
+  }
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+  .list-number {
+    background: #6366f1;
+    color: #fff;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon.Dashboard::before { content: "📊"; }
+  .icon.BookOpen::before { content: "📚"; }
+  .icon.Receipt::before { content: "📄"; }
+  .icon.Users::before { content: "👥"; }
+  .icon.Settings::before { content: "⚙️"; }
+  .icon.HelpCircle::before { content: "❓"; }
+  .icon.LogIn::before { content: "🔑"; }
+  .icon.Search::before { content: "🔍"; }
+  .icon.BarChart3::before { content: "📈"; }
+  .icon.UserCircle::before { content: "👤"; }
+  .icon.Inventory::before { content: "📦"; }
+  .icon.Security::before { content: "🔒"; }
+  .icon.Backup::before { content: "💾"; }
+  .icon.Analytics::before { content: "📊"; }
+  .icon.Management::before { content: "🎯"; }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .container {
+      margin-left: 0;
+      padding: 20px 16px;
+    }
+    .navigation {
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      width: 280px;
+    }
+    .navigation.open {
+      transform: translateX(0);
+    }
+    .card-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .header-box {
+      padding: 1.5rem 2rem;
+    }
+    .header-box h1 {
+      font-size: 2rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .container {
+      padding: 16px 12px;
+    }
+    .header-box {
+      padding: 1.2rem 1.5rem;
+    }
+    .header-box h1 {
+      font-size: 1.5rem;
+    }
+    .card {
+      padding: 1.5rem;
+    }
+  }
+</style>
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <div class="navigation">
+    <div class="logo">Pahana Edu</div>
+    <nav>
+      <ul>
+        <li><a href="AdminDashboard.html">Dashboard</a></li>
+        <li><a href="CustomerManagement.html">Customers</a></li>
+        <li><a href="BookManagement.html">Books</a></li>
+        <li><a href="BillingSystem.html">Billing</a></li>
+        <li><a href="Report.html">Reports</a></li>
+        <li class="active"><a href="AdminHelp.html">Help</a></li>
+        <li><a href="AdminLogout.html">Logout</a></li>
+      </ul>
+    </nav>
+  </div>
+  
+  <div class="container">
+    <div class="header-box">
+      <h1>Admin Help & Support</h1>
+      <p>Complete guide to managing your bookshop operations</p>
+    </div>
+
+    <div class="section-title">System Basics</div>
+    <div class="card-grid">
+      <div class="card">
+        <header class="card-header">
+          <span class="icon LogIn"></span>
+          <span class="card-title">Getting Started</span>
+        </header>
+        <div class="card-description">Basic system navigation and login process</div>
+        <ol>
+          <li><span class="list-number">1</span>Use provided admin credentials to log into the system</li>
+          <li><span class="list-number">2</span>Admin users have access to all management features</li>
+          <li><span class="list-number">3</span>Navigate using the sidebar menu for different sections</li>
+          <li><span class="list-number">4</span>Monitor system activity from the dashboard</li>
+          <li><span class="list-number">5</span>Log out securely when finished</li>
+        </ol>
+      </div>
+      <div class="card">
+        <header class="card-header">
+          <span class="icon Search"></span>
+          <span class="card-title">Search & Navigation</span>
+        </header>
+        <div class="card-description">How to efficiently find information</div>
+        <ol>
+          <li><span class="list-number">1</span>Use search bars to quickly find customers or books</li>
+          <li><span class="list-number">2</span>Filter results by typing keywords</li>
+          <li><span class="list-number">3</span>Click on items to view detailed information</li>
+          <li><span class="list-number">4</span>Use navigation tabs to switch between sections</li>
+          <li><span class="list-number">5</span>Return to dashboard for overview and quick actions</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="section-title">Management Features</div>
+    <div class="card-grid">
+      <div class="card">
+        <header class="card-header">
+          <span class="icon Users"></span>
+          <span class="card-title">Customer Management</span>
+        </header>
+        <div class="card-description">Learn how to add, edit, and manage customer accounts</div>
+        <ol>
+          <li><span class="list-number">1</span>Click "Add Customer" to create new customer accounts</li>
+          <li><span class="list-number">2</span>Fill in required information: Account Number, Name, Address, Phone</li>
+          <li><span class="list-number">3</span>Use the search bar to find specific customers quickly</li>
+          <li><span class="list-number">4</span>Click edit icon to modify customer information</li>
+          <li><span class="list-number">5</span>View customer purchase history and total spending</li>
+        </ol>
+      </div>
+      <div class="card">
+        <header class="card-header">
+          <span class="icon BookOpen"></span>
+          <span class="card-title">Book Inventory</span>
+        </header>
+        <div class="card-description">Manage your book collection and inventory</div>
+        <ol>
+          <li><span class="list-number">1</span>Add new books with ISBN, title, author, and category</li>
+          <li><span class="list-number">2</span>Set pricing and stock quantities for each book</li>
+          <li><span class="list-number">3</span>Monitor stock levels with low-stock alerts</li>
+          <li><span class="list-number">4</span>Use search to find books by title, author, or category</li>
+          <li><span class="list-number">5</span>Edit book details or remove books from inventory</li>
+        </ol>
+      </div>
+      <div class="card">
+        <header class="card-header">
+          <span class="icon Receipt"></span>
+          <span class="card-title">Billing Management</span>
+        </header>
+        <div class="card-description">Create and manage customer bills</div>
+        <ol>
+          <li><span class="list-number">1</span>Generate bills for customer purchases</li>
+          <li><span class="list-number">2</span>Select customer and add purchased books to bill</li>
+          <li><span class="list-number">3</span>Calculate total amount and apply discounts if applicable</li>
+          <li><span class="list-number">4</span>Print or email bills to customers</li>
+          <li><span class="list-number">5</span>Track payment status and overdue bills</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="section-title">Advanced Features</div>
+    <div class="card-grid">
+      <div class="card">
+        <header class="card-header">
+          <span class="icon BarChart3"></span>
+          <span class="card-title">Reports & Analytics</span>
+        </header>
+        <div class="card-description">Generate and analyze business reports</div>
+        <ol>
+          <li><span class="list-number">1</span>View sales reports and revenue analytics</li>
+          <li><span class="list-number">2</span>Generate customer activity reports</li>
+          <li><span class="list-number">3</span>Monitor inventory turnover rates</li>
+          <li><span class="list-number">4</span>Export data for external analysis</li>
+          <li><span class="list-number">5</span>Set up automated report scheduling</li>
+        </ol>
+      </div>
+      <div class="card">
+        <header class="card-header">
+          <span class="icon Inventory"></span>
+          <span class="card-title">Inventory Control</span>
+        </header>
+        <div class="card-description">Manage stock levels and inventory</div>
+        <ol>
+          <li><span class="list-number">1</span>Set minimum stock levels for alerts</li>
+          <li><span class="list-number">2</span>Track book movement and sales</li>
+          <li><span class="list-number">3</span>Generate purchase orders for low stock</li>
+          <li><span class="list-number">4</span>Monitor inventory value and costs</li>
+          <li><span class="list-number">5</span>Conduct periodic inventory audits</li>
+        </ol>
+      </div>
+      <div class="card">
+        <header class="card-header">
+          <span class="icon Management"></span>
+          <span class="card-title">System Administration</span>
+        </header>
+        <div class="card-description">Manage system settings and configurations</div>
+        <ol>
+          <li><span class="list-number">1</span>Configure system preferences and settings</li>
+          <li><span class="list-number">2</span>Manage user accounts and permissions</li>
+          <li><span class="list-number">3</span>Set up backup and recovery procedures</li>
+          <li><span class="list-number">4</span>Monitor system performance and logs</li>
+          <li><span class="list-number">5</span>Update system software and security</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="section-title">Security & Maintenance</div>
+    <div class="card-grid">
+      <div class="card">
+        <header class="card-header">
+          <span class="icon Security"></span>
+          <span class="card-title">Security Best Practices</span>
+        </header>
+        <div class="card-description">Keep your system and data secure</div>
+        <ol>
+          <li><span class="list-number">1</span>Use strong passwords and change them regularly</li>
+          <li><span class="list-number">2</span>Limit access to admin functions to authorized users</li>
+          <li><span class="list-number">3</span>Monitor system access and user activity</li>
+          <li><span class="list-number">4</span>Backup data regularly and securely</li>
+          <li><span class="list-number">5</span>Report suspicious activity immediately</li>
+        </ol>
+      </div>
+      <div class="card">
+        <header class="card-header">
+          <span class="icon Backup"></span>
+          <span class="card-title">Data Management</span>
+        </header>
+        <div class="card-description">Manage and protect your business data</div>
+        <ol>
+          <li><span class="list-number">1</span>Regularly backup customer and transaction data</li>
+          <li><span class="list-number">2</span>Export important reports and analytics</li>
+          <li><span class="list-number">3</span>Archive old records and transactions</li>
+          <li><span class="list-number">4</span>Maintain data integrity and consistency</li>
+          <li><span class="list-number">5</span>Follow data protection regulations</li>
+        </ol>
+      </div>
+      <div class="card">
+        <header class="card-header">
+          <span class="icon Analytics"></span>
+          <span class="card-title">Performance Monitoring</span>
+        </header>
+        <div class="card-description">Monitor and optimize system performance</div>
+        <ol>
+          <li><span class="list-number">1</span>Track system response times and performance</li>
+          <li><span class="list-number">2</span>Monitor database performance and optimization</li>
+          <li><span class="list-number">3</span>Check for system errors and issues</li>
+          <li><span class="list-number">4</span>Optimize queries and data access</li>
+          <li><span class="list-number">5</span>Plan for system upgrades and maintenance</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="section-title">Support & Contact</div>
+    <div class="card-grid">
+      <div class="card">
+        <header class="card-header">
+          <span class="icon HelpCircle"></span>
+          <span class="card-title">Getting Technical Support</span>
+        </header>
+        <div class="card-description">How to get assistance for technical issues</div>
+        <ol>
+          <li><span class="list-number">1</span>Check this help section for common solutions</li>
+          <li><span class="list-number">2</span>Contact technical support for system issues</li>
+          <li><span class="list-number">3</span>Report bugs and system problems</li>
+          <li><span class="list-number">4</span>Request feature enhancements</li>
+          <li><span class="list-number">5</span>Schedule training sessions for staff</li>
+        </ol>
+      </div>
+      <div class="card">
+        <header class="card-header">
+          <span class="icon Settings"></span>
+          <span class="card-title">System Configuration</span>
+        </header>
+        <div class="card-description">Configure system settings and preferences</div>
+        <ol>
+          <li><span class="list-number">1</span>Set up business hours and operating times</li>
+          <li><span class="list-number">2</span>Configure tax rates and payment methods</li>
+          <li><span class="list-number">3</span>Set up email notifications and alerts</li>
+          <li><span class="list-number">4</span>Customize reports and dashboard views</li>
+          <li><span class="list-number">5</span>Manage user roles and permissions</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Add active class to current nav item
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentPage = window.location.pathname.split('/').pop();
+      const navLinks = document.querySelectorAll('.navigation nav ul li a');
+      
+      navLinks.forEach(link => {
+        link.parentElement.classList.remove('active');
+        if (link.getAttribute('href') === currentPage) {
+          link.parentElement.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html> 

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Connection Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+            transition: transform 0.3s ease;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        .success {
+            background: rgba(46, 204, 113, 0.2);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+        }
+        .error {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+        }
+        .info {
+            background: rgba(52, 152, 219, 0.2);
+            border: 1px solid #3498db;
+            color: #3498db;
+        }
+        .steps {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .steps ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .steps li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗄️ Database Connection Test</h1>
+        
+        <div class="steps">
+            <h3>📋 Setup Steps:</h3>
+            <ol>
+                <li><strong>Install MySQL Server</strong> - Download from mysql.com</li>
+                <li><strong>Install MySQL Workbench</strong> - Download from mysql.com</li>
+                <li><strong>Create Database</strong> - Run: <code>CREATE DATABASE pahana_bill;</code></li>
+                <li><strong>Run Setup Script</strong> - Execute database_setup.sql in MySQL Workbench</li>
+                <li><strong>Add MySQL Connector</strong> - Add mysql-connector-java.jar to your project</li>
+                <li><strong>Test Connection</strong> - Use the buttons below</li>
+            </ol>
+        </div>
+
+        <div class="test-section">
+            <h3>🔗 Test Database Connection</h3>
+            <button onclick="testDatabaseConnection()">Test Connection</button>
+            <button onclick="getDatabaseStats()">Get Database Stats</button>
+            <div id="connectionResult" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>📊 Check Tables</h3>
+            <button onclick="checkTables()">Check Tables</button>
+            <button onclick="checkSampleData()">Check Sample Data</button>
+            <div id="tablesResult" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>🔧 Configuration Info</h3>
+            <div class="info">
+                <strong>Database Settings:</strong>
+                Host: localhost
+                Port: 3306
+                Database: pahana_bill
+                User: root
+                Password: (your MySQL root password)
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function testDatabaseConnection() {
+            const resultDiv = document.getElementById('connectionResult');
+            resultDiv.className = 'result info';
+            resultDiv.textContent = 'Testing database connection...';
+            
+            try {
+                const response = await fetch('database-test', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.className = 'result success';
+                    resultDiv.textContent = `✅ Database Connection Successful!\n\nConnection Details:\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.textContent = `❌ Database Connection Failed!\n\nError: ${response.status} ${response.statusText}`;
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `❌ Connection Error!\n\nError: ${error.message}\n\nMake sure:\n1. MySQL Server is running\n2. Database 'pahana_bill' exists\n3. MySQL Connector JAR is in classpath`;
+            }
+        }
+
+        async function getDatabaseStats() {
+            const resultDiv = document.getElementById('connectionResult');
+            resultDiv.className = 'result info';
+            resultDiv.textContent = 'Getting database statistics...';
+            
+            try {
+                const response = await fetch('database-test?action=stats', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.className = 'result success';
+                    resultDiv.textContent = `📊 Database Statistics:\n\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.textContent = `❌ Failed to get statistics!\n\nError: ${response.status} ${response.statusText}`;
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `❌ Statistics Error!\n\nError: ${error.message}`;
+            }
+        }
+
+        async function checkTables() {
+            const resultDiv = document.getElementById('tablesResult');
+            resultDiv.className = 'result info';
+            resultDiv.textContent = 'Checking database tables...';
+            
+            try {
+                const response = await fetch('database-test?action=tables', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.className = 'result success';
+                    resultDiv.textContent = `📋 Database Tables:\n\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.textContent = `❌ Failed to check tables!\n\nError: ${response.status} ${response.statusText}`;
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `❌ Tables Check Error!\n\nError: ${error.message}`;
+            }
+        }
+
+        async function checkSampleData() {
+            const resultDiv = document.getElementById('tablesResult');
+            resultDiv.className = 'result info';
+            resultDiv.textContent = 'Checking sample data...';
+            
+            try {
+                const response = await fetch('database-test?action=sample', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.className = 'result success';
+                    resultDiv.textContent = `📊 Sample Data:\n\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.textContent = `❌ Failed to get sample data!\n\nError: ${response.status} ${response.statusText}`;
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `❌ Sample Data Error!\n\nError: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html> 

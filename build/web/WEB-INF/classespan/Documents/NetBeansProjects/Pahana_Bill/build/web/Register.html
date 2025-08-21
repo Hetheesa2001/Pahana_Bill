@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pahana Edu Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/lucide@0.264.0/dist/umd/lucide.min.js" rel="stylesheet" />
+  <style>
+    body {
+      background: linear-gradient(120deg, #eef2ff 0%, #f4f6fb 100%);
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #232946;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 440px;
+      margin: auto;
+      padding: 0 16px;
+    }
+    .brand {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .brand i {
+      font-size: 2.8rem;
+      color: #6366f1;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .brand h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin: 0.2rem 0 0.3rem 0;
+      color: #4f46e5;
+      letter-spacing: 1px;
+    }
+    .brand p {
+      color: #6b7280;
+      font-size: 1.1rem;
+      margin: 0;
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #6366f1;
+      padding: 0.7rem 2rem;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      outline: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: #232946;
+      box-shadow: 0 -2px 8px rgba(99,102,241,0.08);
+    }
+    .panel {
+      display: none;
+      background: #fff;
+      border-radius: 0 0 1.2rem 1.2rem;
+      box-shadow: 0 4px 24px rgba(99,102,241,0.10);
+      padding: 2.2rem 2rem 1.5rem 2rem;
+      margin-bottom: 2rem;
+      flex-direction: column;
+      gap: 1.2rem;
+      animation: fadeIn 0.3s;
+    }
+    .panel.active {
+      display: flex;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .card-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #4f46e5;
+      margin-bottom: 0.3rem;
+    }
+    .card-header p {
+      color: #6b7280;
+      font-size: 1rem;
+      margin: 0;
+    }
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    label {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #232946;
+      margin-bottom: 0.2rem;
+    }
+    .input-icon {
+      display: flex;
+      align-items: center;
+      background: #f3f4f6;
+      border-radius: 8px;
+      padding: 0.5rem 0.8rem;
+      border: 1.5px solid #d1d5db;
+      transition: border 0.2s;
+      gap: 0.7rem;
+    }
+    .input-icon:focus-within {
+      border-color: #6366f1;
+      background: #eef2ff;
+    }
+    .input-icon i {
+      font-size: 1.2rem;
+      color: #6366f1;
+    }
+    input[type="text"], input[type="password"], input[type="email"] {
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      padding: 0.5rem 0;
+      outline: none;
+      width: 100%;
+      color: #232946;
+    }
+    button[type="submit"] {
+      background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.08rem;
+      border: none;
+      border-radius: 8px;
+      padding: 0.8rem 0;
+      margin-top: 0.5rem;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(99,102,241,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    button[type="submit"]:hover {
+      background: linear-gradient(90deg, #4f46e5 0%, #6366f1 100%);
+      box-shadow: 0 4px 16px rgba(99,102,241,0.12);
+    }
+    .success-message {
+      background: #e0e7ff;
+      color: #4f46e5;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 1rem;
+      display: none;
+    }
+    .error-message {
+      background: #fef2f2;
+      color: #e11d48;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 1rem;
+      display: none;
+    }
+    @media (max-width: 500px) {
+      .container { max-width: 100vw; padding: 0 4px; }
+      .panel { padding: 1.2rem 0.5rem; }
+      .tabs { gap: 0.2rem; }
+      .tab-btn { padding: 0.7rem 1rem; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand">
+      <i class="lucide lucide-book-open"></i>
+      <h1>Pahana Edu</h1>
+      <p>Bookshop Registration</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="adminRegTab" type="button"><i class="lucide lucide-shield"></i> Admin Register</button>
+      <button class="tab-btn" id="userRegTab" type="button"><i class="lucide lucide-user"></i> User Register</button>
+    </div>
+
+    <!-- Admin Registration Panel -->
+    <div class="panel active" id="adminRegPanel">
+      <div class="card-header">
+        <h2>Admin Registration</h2>
+        <p>Create a new admin account</p>
+      </div>
+      <form id="adminRegisterForm" class="form" autocomplete="off" method="post">
+        <input type="hidden" name="userType" value="admin" />
+        <div class="form-group">
+          <label for="adminRegUsername">Username</label>
+          <div class="input-icon">
+            <i class="lucide lucide-user"></i>
+            <input type="text" id="adminRegUsername" name="username" placeholder="Admin username" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="adminRegEmail">Email</label>
+          <div class="input-icon">
+            <i class="lucide lucide-mail"></i>
+            <input type="email" id="adminRegEmail" name="email" placeholder="Admin email" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="adminRegPassword">Password</label>
+          <div class="input-icon">
+            <i class="lucide lucide-lock"></i>
+            <input type="password" id="adminRegPassword" name="password" placeholder="Admin password" required />
+          </div>
+        </div>
+        <button type="submit">
+          <i class="lucide lucide-user-plus"></i> Register
+        </button>
+      </form>
+      <div id="adminSuccess" class="success-message">Admin registration successful! Redirecting to login...</div>
+      <div id="adminError" class="error-message"></div>
+    </div>
+
+    <!-- User Registration Panel -->
+    <div class="panel" id="userRegPanel">
+      <div class="card-header">
+        <h2>User Registration</h2>
+        <p>Create a new user account</p>
+      </div>
+      <form id="userRegisterForm" class="form" autocomplete="off" method="post">
+        <input type="hidden" name="userType" value="user" />
+        <div class="form-group">
+          <label for="userRegUsername">Username</label>
+          <div class="input-icon">
+            <i class="lucide lucide-user"></i>
+            <input type="text" id="userRegUsername" name="username" placeholder="User username" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="userRegEmail">Email</label>
+          <div class="input-icon">
+            <i class="lucide lucide-mail"></i>
+            <input type="email" id="userRegEmail" name="email" placeholder="User email" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="userRegPassword">Password</label>
+          <div class="input-icon">
+            <i class="lucide lucide-lock"></i>
+            <input type="password" id="userRegPassword" name="password" placeholder="User password" required />
+          </div>
+        </div>
+        <button type="submit">
+          <i class="lucide lucide-user-plus"></i> Register
+        </button>
+      </form>
+      
+      <div id="userSuccess" class="success-message">User registration successful! Redirecting to login...</div>
+      <div id="userError" class="error-message"></div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.264.0/dist/umd/lucide.min.js"></script>
+  <script src="navigation.js"></script>
+  <script src="backend-api.js"></script>
+  <script>
+    lucide.createIcons();
+
+    // Tab switching logic
+    document.getElementById('adminRegTab').addEventListener('click', function() {
+      document.getElementById('adminRegTab').classList.add('active');
+      document.getElementById('userRegTab').classList.remove('active');
+      document.getElementById('adminRegPanel').classList.add('active');
+      document.getElementById('userRegPanel').classList.remove('active');
+    });
+    document.getElementById('userRegTab').addEventListener('click', function() {
+      document.getElementById('userRegTab').classList.add('active');
+      document.getElementById('adminRegTab').classList.remove('active');
+      document.getElementById('userRegPanel').classList.add('active');
+      document.getElementById('adminRegPanel').classList.remove('active');
+    });
+
+
+
+    function registerFormHandler(formId, successId, errorId) {
+      const form = document.getElementById(formId);
+      const successDiv = document.getElementById(successId);
+      const errorDiv = document.getElementById(errorId);
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        console.log('Registration form submitted:', formId);
+
+        successDiv.style.display = 'none';
+        errorDiv.style.display = 'none';
+
+        const formData = new FormData(form);
+        const username = formData.get('username').trim();
+        const email = formData.get('email').trim();
+        const password = formData.get('password').trim();
+        const userType = formData.get('userType');
+
+        console.log('Form data:', { username, email, userType });
+
+        if (!username || !email || !password) {
+          errorDiv.textContent = "All fields are required.";
+          errorDiv.style.display = 'block';
+          return;
+        }
+
+        if (password.length < 4) {
+          errorDiv.textContent = "Password must be at least 4 characters.";
+          errorDiv.style.display = 'block';
+          return;
+        }
+
+        // Simple registration without database
+        console.log('Registration submitted:', { username, email, userType });
+        
+        // Show success message
+        alert('Registration submitted successfully!');
+        
+        // Clear the form
+        form.reset();
+        
+        // Show success message on page
+        successDiv.textContent = 'Registration successful!';
+        successDiv.style.display = 'block';
+        
+        // Navigate to login page after 0.5 seconds
+        setTimeout(() => {
+          window.location.href = 'Login.html';
+        }, 500);
+      });
+    }
+
+    registerFormHandler('adminRegisterForm', 'adminSuccess', 'adminError');
+    registerFormHandler('userRegisterForm', 'userSuccess', 'userError');
+   
+  </script>
+</body>
+</html>

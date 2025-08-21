@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Pahana Bookshop Management System - Admin Dashboard" />
+  <meta name="keywords" content="bookshop, management, admin, dashboard, books, customers, billing" />
+  <meta name="author" content="Pahana Edu" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#6366f1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Pahana Admin" />
+  <meta name="msapplication-TileColor" content="#6366f1" />
+  <meta name="msapplication-config" content="none" />
+<style>
+      body {
+      background: linear-gradient(120deg, #eef2ff 0%, #f4f6fb 100%);
+      font-family: 'Segoe UI', Arial, sans-serif;
+    color: #232946;
+    margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    /* Sidebar Navigation */
+  .navigation {
+      background: linear-gradient(120deg, #6366f1 0%, #4f46e5 100%);
+    color: #fff;
+    width: 220px;
+    height: 100vh;
+    padding: 2rem 1rem;
+      box-shadow: 2px 0 12px rgba(99,102,241,0.10);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 10;
+      overflow-y: auto;
+  }
+  .logo {
+      font-size: 1.7rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    letter-spacing: 1px;
+  }
+  .navigation nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+  }
+  .navigation nav ul li {
+    margin-bottom: 1rem;
+    width: 100%;
+  }
+  .navigation nav ul li:last-child {
+    margin-bottom: 0;
+  }
+  .navigation nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.08rem;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    display: block;
+    transition: background 0.2s, color 0.2s;
+  }
+  .navigation nav ul li.active a,
+  .navigation nav ul li a:hover {
+    background: #eebbc3;
+    color: #232946;
+  }
+    /* Main layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      margin-left: 240px;
+    }
+    .header-box {
+      background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+      color: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 4px 24px rgba(99,102,241,0.08);
+      padding: 2rem 2.5rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+    .header-box h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+    }
+    .header-box p {
+      font-size: 1.15rem;
+      margin: 0;
+      color: #e0e7ff;
+    }
+    .quick-actions {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .action-card {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 2px 12px rgba(99,102,241,0.07);
+      padding: 1.2rem 2rem;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #4f46e5;
+      cursor: pointer;
+      transition: box-shadow 0.2s, background 0.2s;
+      min-width: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+    .action-card:hover {
+      background: #eef2ff;
+      box-shadow: 0 8px 32px rgba(99,102,241,0.12);
+    }
+    .action-card .icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.2rem;
+    }
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #6366f1;
+      margin-bottom: 1.5rem;
+      margin-top: 2rem;
+      letter-spacing: 0.5px;
+    }
+    .card-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      margin-bottom: 2rem;
+    }
+  .card {
+      background: #fff;
+    border-radius: 1rem;
+      box-shadow: 0 2px 12px rgba(99,102,241,0.07);
+      padding: 1.5rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+      gap: 1rem;
+    transition: box-shadow 0.2s;
+      position: relative;
+  }
+  .card:hover {
+    box-shadow: 0 8px 32px rgba(99,102,241,0.12);
+  }
+    .card h3 {
+      font-size: 1.15rem;
+      color: #4f46e5;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .card ul {
+      padding-left: 1.2rem;
+      margin: 0;
+      color: #232946;
+      font-size: 1rem;
+    }
+    .card ul li {
+      margin-bottom: 0.7rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 2px 12px rgba(99,102,241,0.07);
+      padding: 1.5rem;
+      text-align: center;
+      transition: box-shadow 0.2s;
+    }
+    .stat-card:hover {
+      box-shadow: 0 8px 32px rgba(99,102,241,0.12);
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+    color: #4f46e5;
+      margin-bottom: 0.5rem;
+    }
+    .stat-label {
+      font-size: 1rem;
+      color: #6b7280;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+  /* Large Desktop Styles (1400px and above) */
+  @media (min-width: 1400px) {
+    .container {
+      max-width: 1600px;
+      margin-left: 280px;
+    }
+    .navigation {
+      width: 260px;
+      height: 100vh;
+    }
+    .card-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.5rem;
+    }
+    .stats-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    .quick-actions {
+      gap: 3rem;
+    }
+    .header-box {
+      padding: 3rem 3rem;
+    }
+    .header-box h1 {
+      font-size: 2.8rem;
+    }
+    .header-box p {
+      font-size: 1.3rem;
+    }
+  }
+
+  /* Desktop Styles (1200px - 1399px) */
+  @media (min-width: 1200px) and (max-width: 1399px) {
+    .container {
+      max-width: 1400px;
+      margin-left: 260px;
+    }
+    .navigation {
+      width: 240px;
+      height: 100vh;
+    }
+    .card-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .stats-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .quick-actions {
+      gap: 2.5rem;
+    }
+  }
+
+  /* Large Tablet Styles (1024px - 1199px) */
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .container {
+      margin-left: 240px;
+      padding: 0 20px;
+    }
+    .navigation {
+      width: 240px;
+      height: 100vh;
+    }
+    .card-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .stats-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .quick-actions {
+      gap: 2rem;
+    }
+  }
+
+  /* Tablet Styles (768px - 1023px) */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .container {
+      margin-left: 240px;
+      padding: 0 16px;
+    }
+    .navigation {
+      width: 240px;
+      height: 100vh;
+    }
+    .card-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .quick-actions {
+      gap: 1.5rem;
+    }
+    .header-box {
+      padding: 2rem 2rem;
+    }
+    .header-box h1 {
+      font-size: 2rem;
+    }
+  }
+
+  /* Mobile Styles (up to 767px) */
+  @media (max-width: 767px) {
+    body {
+      padding: 16px 0;
+    }
+    .container { 
+      padding: 0 12px; 
+      margin-left: 0; 
+    }
+    .card-grid, .stats-grid { 
+      grid-template-columns: 1fr; 
+      gap: 1rem; 
+    }
+    .header-box { 
+      padding: 1.5rem 1rem; 
+      margin-bottom: 2rem;
+    }
+    .header-box h1 {
+      font-size: 1.8rem;
+    }
+    .header-box p {
+      font-size: 1rem;
+    }
+    .quick-actions { 
+      gap: 1rem; 
+      flex-direction: column;
+    }
+    .action-card {
+      min-width: auto;
+      width: 100%;
+      padding: 1rem 1.5rem;
+    }
+    .navigation { 
+      position: static; 
+      width: 100%; 
+      min-height: auto; 
+      flex-direction: row; 
+      align-items: center; 
+      padding: 1rem; 
+      margin-bottom: 1rem;
+    }
+    .logo { 
+      margin-bottom: 0; 
+      margin-right: 1rem; 
+      font-size: 1.4rem;
+    }
+    .navigation nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .navigation nav ul li {
+      margin-bottom: 0;
+    }
+    .navigation nav ul li a {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.9rem;
+    }
+    .section-title {
+      font-size: 1.2rem;
+      margin-top: 1.5rem;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.3px;
+    }
+    .stat-card {
+      padding: 1rem;
+    }
+    .stat-number {
+      font-size: 1.5rem;
+    }
+    .card {
+      padding: 1rem;
+    }
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.2px;
+    }
+  }
+
+  /* Small Mobile Styles (up to 480px) */
+  @media (max-width: 480px) {
+    body {
+      padding: 12px 0;
+    }
+    .container {
+      padding: 0 8px;
+    }
+    .header-box {
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .header-box h1 {
+      font-size: 1.5rem;
+    }
+    .header-box p {
+      font-size: 0.9rem;
+    }
+    .navigation {
+      padding: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .logo {
+      font-size: 1.2rem;
+    }
+    .navigation nav ul li a {
+      padding: 0.4rem 0.6rem;
+      font-size: 0.8rem;
+    }
+    .quick-actions {
+      gap: 0.75rem;
+    }
+    .action-card {
+      padding: 0.75rem 1rem;
+    }
+    .action-card .icon {
+      font-size: 1.8rem;
+    }
+    .section-title {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      letter-spacing: 0.2px;
+    }
+    .card {
+      padding: 0.75rem;
+    }
+    .card h3 {
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.1px;
+    }
+    .stat-card {
+      padding: 0.75rem;
+    }
+    .stat-number {
+      font-size: 1.25rem;
+    }
+    .stat-label {
+      font-size: 0.9rem;
+      letter-spacing: 0.1px;
+    }
+  }
+
+  /* Extra Small Mobile Styles (up to 360px) */
+  @media (max-width: 360px) {
+    .container {
+      padding: 0 6px;
+    }
+    .header-box {
+      padding: 0.75rem;
+    }
+    .header-box h1 {
+      font-size: 1.3rem;
+    }
+    .header-box p {
+      font-size: 0.8rem;
+    }
+    .navigation {
+      padding: 0.5rem;
+    }
+    .logo {
+      font-size: 1rem;
+    }
+    .navigation nav ul li a {
+      padding: 0.3rem 0.5rem;
+      font-size: 0.75rem;
+    }
+    .action-card {
+      padding: 0.6rem 0.8rem;
+    }
+    .action-card .icon {
+      font-size: 1.5rem;
+    }
+    .section-title {
+      font-size: 1rem;
+    }
+    .card {
+      padding: 0.6rem;
+    }
+    .card h3 {
+      font-size: 0.85rem;
+    }
+    .stat-card {
+      padding: 0.6rem;
+    }
+    .stat-number {
+      font-size: 1.1rem;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+    }
+  }
+
+
+
+  /* Landscape Mobile Styles */
+  @media (max-width: 767px) and (orientation: landscape) {
+    .navigation {
+      flex-direction: row;
+      padding: 0.5rem 1rem;
+    }
+    .logo {
+      margin-right: 1rem;
+    }
+    .navigation nav ul {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+  }
+</style>
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <aside class="navigation">
+    <h2 class="logo">📚 Pahana Edu</h2>
+    <nav>
+      <ul>
+        <li class="active"><a href="AdminDashboard.html">Dashboard</a></li>
+        <li><a href="CustomerManagement.html">Customers</a></li>
+        <li><a href="BookManagement.html">Books</a></li>
+        <li><a href="BillingSystem.html">Billing</a></li>
+        <li><a href="Report.html">Reports</a></li>
+        <li><a href="AdminHelp.html">Help</a></li>
+          <li><a href="AdminLogout.html">Logout</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="container">
+    <div class="header-box">
+      <h1>Admin Dashboard</h1>
+      <p>Welcome to Pahana Bookshop Management System</p>
+    </div>
+
+    <div class="quick-actions">
+      <a href="CustomerManagement.html" class="action-card">
+        <span class="icon">👥</span>
+        <span>Manage Customers</span>
+      </a>
+      <a href="BookManagement.html" class="action-card">
+        <span class="icon">📚</span>
+        <span>Manage Books</span>
+      </a>
+      <a href="BillingSystem.html" class="action-card">
+        <span class="icon">💰</span>
+        <span>Create Bills</span>
+      </a>
+      <a href="Report.html" class="action-card">
+        <span class="icon">📊</span>
+        <span>View Reports</span>
+      </a>
+    </div>
+
+    <div class="section-title">System Overview</div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">320</div>
+        <div class="stat-label">Total Books</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Customers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">Rs. 12.5L</div>
+        <div class="stat-label">Total Revenue</div>
+            </div>
+      <div class="stat-card">
+        <div class="stat-number">15</div>
+        <div class="stat-label">Low Stock Items</div>
+            </div>
+          </div>
+
+    <div class="section-title">Recent Activity</div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Recent Orders</h3>
+        <ul>
+          <li>Order #001 - John Silva - Rs. 2,500</li>
+          <li>Order #002 - Jane Smith - Rs. 1,800</li>
+          <li>Order #003 - Bob Johnson - Rs. 3,200</li>
+        </ul>
+            </div>
+      <div class="card">
+        <h3>Low Stock Alerts</h3>
+        <ul>
+          <li>The Great Gatsby - Qty: 2</li>
+          <li>Sapiens - Qty: 3</li>
+          <li>1984 - Qty: 1</li>
+        </ul>
+          </div>
+          <div class="card">
+        <h3>Top Selling Books</h3>
+        <ul>
+          <li>Introduction to Algorithms</li>
+          <li>The Art of Computer Programming</li>
+          <li>Clean Code</li>
+        </ul>
+          </div>
+          <div class="card">
+        <h3>System Status</h3>
+        <ul>
+          <li>Database: Connected</li>
+          <li>Backup: Last 24 hours</li>
+          <li>Updates: Available</li>
+        </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>
